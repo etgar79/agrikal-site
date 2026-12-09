@@ -92,7 +92,6 @@ const nav = [
 /* כיוון א — מסע החומר: קו ייצור אחד שעובר לאורך כל הדף, מהסלע עד השטח */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 10px 16px; background: rgb(247 244 236 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-@media (prefers-color-scheme: dark) { .top { background: rgb(21 17 12 / .92); } }
 .top .btn { min-height: 44px; padding: 0 18px; background: var(--primary); color: var(--primary-fg); }
 .top nav { display: none; gap: 4px; }
 .top nav a { text-decoration: none; padding: 8px 12px; border-radius: 9999px; font-size: .95rem; }
@@ -123,11 +122,11 @@ const nav = [
 .rock span { display: block; padding: 0 12px 12px; font-size: .9rem; color: var(--muted); }
 
 /* הרגע היחיד שזז: גרגר שגדל פי 20 עם הגלילה */
-.grow { position: relative; margin-top: 24px; height: 340px; border-radius: 20px; background: #1B140D; color: #F7F4EC; overflow: hidden; display: grid; place-items: center; }
+.grow { position: relative; margin-top: 24px; height: 340px; border-radius: 20px; background: radial-gradient(circle at 50% 45%, #0E9A73, #05664D 75%); color: #FFFFFF; overflow: hidden; display: grid; place-items: center; }
 .grow .g { width: 16px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #E9E4D8 55%, #BDB4A2);
   box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
 .grow .x { position: absolute; inset-inline-end: 18px; bottom: 10px; font: 400 clamp(4rem, 22vw, 7rem)/1 "Secular One"; color: #F7F4EC; }
-.grow .cap { position: absolute; inset-inline-start: 18px; top: 16px; font-size: .9rem; color: #D9CEB8; max-width: 22ch; }
+.grow .cap { position: absolute; inset-inline-start: 18px; top: 16px; font-size: .9rem; color: #EAF7F1; max-width: 22ch; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .grow .g { animation: swell linear both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
@@ -156,7 +155,6 @@ const nav = [
 .proof li span { color: var(--muted); font-size: .95rem; }
 
 .talk { margin: 0; border-radius: 0; background: var(--primary); color: #fff; padding: 40px 20px; display: grid; gap: 14px; }
-@media (prefers-color-scheme: dark) { .talk { background: #0F3F31; } }
 .talk h2 { font-size: clamp(1.9rem, 7vw, 2.8rem); }
 .talk form { display: grid; gap: 12px; }
 .talk .field { color: #E6F5EF; }
@@ -190,13 +188,13 @@ const nav = [
 .rock a b { display: block; padding: 10px 12px 2px; font: 400 1.2rem "Secular One"; }
 .rock a span { display: block; padding: 0 12px 12px; font-size: .9rem; color: var(--muted); }
 .proof .more { margin-top: 18px; } .proof .more a { color: var(--earth); font-weight: 500; }
-.why { margin: 40px 0 0; padding: 40px 20px 44px; background: #1B140D; color: #F7F4EC; display: grid; gap: 22px; justify-items: start; }
+.why { margin: 40px 0 0; padding: 40px 20px 44px; background: linear-gradient(160deg, #067A5C, #05664D); color: #FFFFFF; display: grid; gap: 22px; justify-items: start; }
 .why h2 { font-size: clamp(2rem, 8vw, 3.2rem); }
 .why ul { list-style: none; display: grid; gap: 22px; width: 100%; }
-.why li { border-top: 3px solid #12B587; padding-top: 14px; display: grid; gap: 6px; }
-.why b { font-size: clamp(1.5rem, 6vw, 1.9rem); color: #F7F4EC; }
-.why p { color: #D9CEB8; max-width: 42ch; }
-.why .btn.go { background: #12B587; color: #0E1A14; }
+.why li { border-top: 3px solid #8FE8C8; padding-top: 14px; display: grid; gap: 6px; }
+.why b { font-size: clamp(1.5rem, 6vw, 1.9rem); color: #FFFFFF; }
+.why p { color: #EAF7F1; max-width: 42ch; }
+.why .btn.go { background: #FFFFFF; color: #05664D; }
 @media (min-width: 900px) {
   .why { margin-top: 72px; padding: 64px max(40px, calc((100% - 1200px) / 2)); }
   .why ul { grid-template-columns: repeat(4, 1fr); gap: 32px; }

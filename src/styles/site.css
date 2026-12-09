@@ -1,5 +1,4 @@
-:root { --background: #F7F4EC; --card: #FFFFFF; --foreground: #2B2118; --muted: #6B5A4A; --primary: #067A5C; --primary-fg: #FFFFFF; --accent: #12B587; --accent-text: #067A5C; --accent-fg: #FFFFFF; --earth: #54341F; --earth-fg: #F7F4EC; --secondary: #ECE5D6; --border: #E0D6C2; --success: #067A5C; --warning: #9A5B12; --destructive: #B3261E; --separator: #E0D6C2; --fill: rgba(6,122,92,0.07); --fill-strong: rgba(84,52,31,0.10); --radius: 14px; --row: 56px; --motion: 180ms cubic-bezier(.2,0,0,1); color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --background: #15110C; --card: #1F1912; --foreground: #F3EDE1; --muted: #B3A48F; --primary: #2FC79A; --primary-fg: #0E1A14; --accent: #12B587; --accent-text: #4FD6AB; --accent-fg: #0E1A14; --earth: #C9A27C; --earth-fg: #15110C; --secondary: #2A2119; --border: #3A2F24; --success: #2FC79A; --warning: #E0A24A; --destructive: #F2766B; --separator: #3A2F24; --fill: rgba(47,199,154,0.12); --fill-strong: rgba(201,162,124,0.14); color-scheme: dark; } }
+:root { color-scheme: light; --background: #FAF8F2; --card: #FFFFFF; --foreground: #2B2118; --muted: #6B5A4A; --primary: #067A5C; --primary-fg: #FFFFFF; --accent: #12B587; --accent-text: #067A5C; --accent-fg: #FFFFFF; --earth: #54341F; --earth-fg: #F7F4EC; --secondary: #ECE5D6; --border: #E0D6C2; --success: #067A5C; --warning: #9A5B12; --destructive: #B3261E; --separator: #E0D6C2; --fill: rgba(6,122,92,0.07); --fill-strong: rgba(84,52,31,0.10); --radius: 14px; --row: 56px; --motion: 180ms cubic-bezier(.2,0,0,1); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { font-family: "Rubik", "Assistant", system-ui, sans-serif; font-size: 17px; line-height: 1.65; background: var(--background);
@@ -21,7 +20,7 @@ a { color: inherit; }
   border-radius: 10px; min-height: 52px; padding: 10px 14px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* שפת כיוון ג (נבחר ע"י אתגר 09.12): במה כהה עם תפריט-גלולה, ואז תוכן על קרם */
-.stage { position: relative; background: #1B140D; color: #F7F4EC; padding-bottom: 26px; }
+.stage { position: relative; background: linear-gradient(160deg, #067A5C, #05664D); color: #FFFFFF; padding-bottom: 26px; }
 .pill { position: sticky; top: 10px; z-index: 5; margin: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   background: rgb(247 244 236 / .96); color: #2B2118; border-radius: 9999px; padding: 6px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
 .pill .logo-chip { padding: 2px 10px; } .pill .logo-chip img { height: 30px; }
@@ -33,7 +32,7 @@ a { color: inherit; }
 .crumbs a { text-decoration: none; } .crumbs span[aria-hidden] { opacity: .6; }
 .intro { padding: 10px 20px 20px; display: grid; gap: 12px; }
 .intro h1 { font-size: clamp(2.6rem, 12vw, 5rem); }
-.intro p { color: #D9CEB8; max-width: 56ch; }
+.intro p { color: #EAF7F1; max-width: 56ch; }
 .sec { padding: 56px 20px 0; }
 .sec h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); color: var(--earth); }
 .sec > p.lead { color: var(--muted); margin-top: 6px; max-width: 58ch; }
@@ -56,14 +55,14 @@ a { color: inherit; }
   .talk { width: min(1200px, 100% - 80px); margin: 88px auto 12px; grid-template-columns: 1fr 1fr; padding: 48px; gap: 40px; align-items: center; }
 }
 /* תחתית אתר מלאה (רכיב Foot) */
-.site-foot { margin-top: 12px; background: #1B140D; color: #D9CEB8; padding: 40px 20px 48px; font-size: .95rem; }
+.site-foot { margin-top: 12px; background: #E4F4EC; color: #3F3226; border-top: 6px solid #12B587; padding: 40px 20px 48px; font-size: .95rem; }
 .sf-in { display: grid; gap: 28px; }
 .sf-co { display: grid; gap: 4px; }
 .sf-co img { background: #F7F4EC; border-radius: 12px; padding: 6px 10px; margin-bottom: 10px; height: auto; }
-.site-foot a { color: #F7F4EC; text-decoration: none; }
+.site-foot a { color: #2B2118; text-decoration: none; }
 .site-foot a:hover { text-decoration: underline; }
 .sf-soc { display: flex; gap: 16px; margin-top: 8px; }
-.site-foot h2 { font: 400 1.15rem "Secular One", sans-serif; color: #F7F4EC; margin-bottom: 8px; }
+.site-foot h2 { font: 400 1.15rem "Secular One", sans-serif; color: #05664D; margin-bottom: 8px; }
 .site-foot ul { list-style: none; display: grid; gap: 2px; }
 .site-foot li a { display: inline-block; padding: 6px 0; }
 @media (min-width: 900px) { .site-foot { padding: 56px 0; } .sf-in { width: min(1200px, 100% - 80px); margin-inline: auto; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; } }
