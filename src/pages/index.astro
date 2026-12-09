@@ -4,6 +4,7 @@
 import Base from "../layouts/Base.astro";
 import Talk from "../components/Talk.astro";
 import Foot from "../components/Foot.astro";
+import Slogan from "../components/Slogan.astro";
 const b = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = [
   ["מוצרים", "/category/מוצרים"], ["פתרונות", "/category/פתרונות"], ["פרויקטים", "/category/פרוייקטים"],
@@ -16,6 +17,8 @@ const nav = [
   <nav aria-label="ראשי">{nav.map(([n, h]) => <a href={b + h}>{n}</a>)}</nav>
   <a class="btn" href="tel:04-6299515">התקשרו</a>
 </header>
+
+<Slogan />
 
 <section class="open" id="content" tabindex="-1" aria-labelledby="h">
   <h1 id="h" class="d">מסלע וולקני <span>למצע שמגדל.</span></h1>

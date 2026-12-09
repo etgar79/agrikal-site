@@ -1,0 +1,279 @@
+---
+// אנימציית הסלוגן "קל. ירוק. חכם." כקנבס חי (אותו קוד של הסרטון, בערכת צבעים ירוקה).
+// נגישות: כפתור עצירה (WCAG 2.2.2), בלי תנועה למי שביקש reduced-motion, ומנגן רק כשנראה במסך.
+---
+<section class="slogan" aria-label="הסלוגן של אגריקל">
+  <canvas role="img" aria-label="גרגירי פרלייט מתפיחים ויוצרים את המילים קל, ירוק, חכם, ואז את סמל אגריקל"></canvas>
+  <p class="sr-only">קל. ירוק. חכם.</p>
+  <button type="button" class="sl-btn" aria-pressed="false">עצירת האנימציה</button>
+</section>
+<style>
+.slogan { position: relative; background: #05664D; }
+.slogan canvas { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: 78vh; }
+@media (min-width: 700px) { .slogan canvas { aspect-ratio: auto; height: clamp(420px, 62vh, 640px); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sl-btn { position: absolute; inset-inline-end: 14px; bottom: 14px; min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 1.5px solid #fff; background: rgb(5 102 77 / .6); color: #fff; font: 500 .9rem "Rubik", sans-serif; cursor: pointer; }
+.sl-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+<script is:inline>
+(() => {
+const root = document.querySelector(".slogan");
+
+/*
+  אנימציית הסלוגן "קל. ירוק. חכם." — גרגר פרלייט אחד מתפוצץ לאלפי גרגירים שמספרים את הסלוגן:
+  קל   → הגרגירים מרחפים למעלה ויוצרים "קל."  (חסר משקל)
+  ירוק → גל ירוק עולה מלמטה, הגרגירים נובטים ויוצרים "ירוק."
+  חכם  → הגרגירים מסתדרים ברשת מדויקת עם קווי חיבור ויוצרים "חכם."
+  סיום → כולם מתכנסים לסמל אגריקל (פרח ארבעה עלים ונקודות) + הסלוגן המלא.
+  הכל פונקציה טהורה של הזמן render(t) — אותו קוד מנגן בדפדפן ומרנדר וידאו פריים-פריים.
+*/
+const DUR = 11.0;                       // אורך לולאה בשניות
+const CAPTURE = false;
+const cv = root.querySelector("canvas"), ctx = cv.getContext("2d");
+let W, H, DPR, S, N, parts = [], targets = {}, sprites = {};
+
+// ---------- עזרי מתמטיקה ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // easeInOutCubic
+const easeOut = t => 1 - Math.pow(1 - t, 4);
+const easeBack = t => { const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const R = rng(1950);
+const C = { white: [255, 255, 255], green: [143, 232, 200], leaf: [196, 245, 226], earth: [240, 205, 160] };
+
+// ---------- דגימת נקודות מצורה ----------
+function samplePoints(drawFn, count, step) {
+  const oc = document.createElement("canvas"); oc.width = W; oc.height = H;
+  const o = oc.getContext("2d"); drawFn(o);
+  const d = o.getImageData(0, 0, W, H).data, pts = [];
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
+  // מיון יציב לפי זווית סביב המרכז + רדיוס, כדי שגרגיר i יעבור למיקום "דומה" בין צורות (מעבר חלק)
+  const cx = W / 2, cy = H / 2;
+  pts.sort((a, b) => (Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx)));
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const p = pts[Math.floor(i * pts.length / count)] || [cx, cy];
+    out.push([p[0] + (R() - .5) * step * .9, p[1] + (R() - .5) * step * .9]);
+  }
+  return out;
+}
+function textShape(word, sizeK, yK = .5) {
+  return o => {
+    o.fillStyle = "#000"; o.textAlign = "center"; o.textBaseline = "middle"; o.direction = "rtl";
+    o.font = `${Math.round(S * sizeK)}px "Secular One"`;
+    o.fillText(word, W / 2, H * yK);
+  };
+}
+const SYMY = () => H * (W > H ? .38 : .44);
+function symbolShape(o) {
+  // סמל אגריקל: ארבעה עלים מחודדים בצורת פלוס, וטבעת נקודות בשני גדלים
+  const cx = W / 2, cy = SYMY(), r = Math.min(S * .26, H * .22);
+  o.fillStyle = "#000";
+  for (let k = 0; k < 4; k++) {
+    o.save(); o.translate(cx, cy); o.rotate(k * Math.PI / 2);
+    o.beginPath(); o.moveTo(0, 0);
+    o.quadraticCurveTo(r * .34, -r * .5, 0, -r); o.quadraticCurveTo(-r * .34, -r * .5, 0, 0); o.fill(); o.restore();
+  }
+  for (let k = 0; k < 12; k++) {
+    const big = k < 4, a = big ? Math.PI / 4 + k * Math.PI / 2 : Math.PI / 8 + (k - 4) * Math.PI / 4;
+    const rr = r * (big ? .52 : .92), dr = r * (big ? .15 : .085);
+    o.beginPath(); o.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, dr, 0, Math.PI * 2); o.fill();
+  }
+}
+
+// ---------- ספרייטים זוהרים (ציור מהיר של אלפי גרגירים) ----------
+function sprite(rgb, size) {
+  const c = document.createElement("canvas"), s = Math.ceil(size * 4); c.width = c.height = s;
+  const g = c.getContext("2d"), h = s / 2;
+  const gr = g.createRadialGradient(h * .85, h * .85, 0, h, h, h);
+  gr.addColorStop(0, `rgba(255,255,255,1)`);
+  gr.addColorStop(.18, `rgba(${rgb},1)`);
+  gr.addColorStop(.42, `rgba(${rgb},.35)`);
+  gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, s, s); return c;
+}
+
+function setup() {
+  DPR = Math.min(innerWidth < 700 ? 1.5 : 2, window.devicePixelRatio || 1);
+  W = cv.width = Math.round(cv.clientWidth * DPR);
+  H = cv.height = Math.round(cv.clientHeight * DPR);
+  S = Math.min(W, H * 1.15);
+  N = Math.round(clamp(W * H / 200, 2400, innerWidth < 700 ? 3600 : 6000));
+  const step = Math.max(2, Math.round(S / 340));
+  targets.kal = samplePoints(textShape("קל.", .42), N, step);
+  targets.yarok = samplePoints(textShape("ירוק.", .34), N, step);
+  targets.hacham = samplePoints(textShape("חכם.", .36), N, step);
+  targets.sym = samplePoints(symbolShape, N, step);
+  // ל"חכם": מצמידים לרשת מדויקת (סדר = חוכמה)
+  const g = step * 2.2;
+  targets.grid = targets.hacham.map(([x, y]) => [Math.round(x / g) * g, Math.round(y / g) * g]);
+  parts = [];
+  for (let i = 0; i < N; i++) {
+    const a = R() * Math.PI * 2, rr = .15 + Math.pow(R(), 1.6) * 1.25 + (R() < .08 ? R() * .8 : 0);
+    parts.push({
+      a, rr, sz: lerp(.55, 1.35, Math.pow(R(), 2)), d: R(),            // d = עיכוב אישי (מדורג)
+      ph: R() * 100, fl: R(),                                            // פאזת ריחוף
+      burst: [Math.cos(a) * rr * (W > H ? 1.5 : 1), Math.sin(a) * rr * (W > H ? .8 : 1.35)],
+    });
+  }
+  const base = S / 420;
+  const ss = base * 1.7;
+  sprites.white = sprite(C.white.join(","), ss);
+  sprites.green = sprite(C.green.join(","), ss);
+  sprites.leaf = sprite(C.leaf.join(","), ss);
+  sprites.earth = sprite(C.earth.join(","), ss);
+}
+
+// ---------- ציר הזמן ----------
+// שניות: 0-1.1 גרגר | 1.1-3.2 קל | 3.2-5.3 ירוק | 5.3-7.4 חכם | 7.4-11 סמל + סלוגן
+function stageAt(t) { return t < 1.1 ? 0 : t < 3.2 ? 1 : t < 5.3 ? 2 : t < 7.4 ? 3 : 4; }
+function morph(t, t0, dur, d) { return clamp((t - t0 - d * dur * .45) / (dur * .55)); }
+
+function render(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  const cx = W / 2, cy = H / 2, base = S / 420;
+  // רקע: אדמה כהה עם ויגנט חם
+  ctx.globalCompositeOperation = "source-over";
+  const bg = ctx.createRadialGradient(cx, cy * .9, 0, cx, cy, Math.max(W, H) * .75);
+  const greenT = clamp((t - 3.4) / 1.2) * (1 - clamp((t - 7.6) / 1.2));
+  bg.addColorStop(0, `rgb(${Math.round(lerp(14, 18, greenT))},${Math.round(lerp(148, 170, greenT))},${Math.round(lerp(110, 120, greenT))})`);
+  bg.addColorStop(1, "#05664D");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // שלב 0: גרגר אחד שמתנפח ופועם
+  const seedT = clamp(t / 1.1);
+  if (t < 1.25) {
+    const r = base * lerp(3, 16, easeOut(seedT)) * (1 + .06 * Math.sin(t * 22) * seedT);
+    const g = ctx.createRadialGradient(cx - r * .3, cy - r * .3, 0, cx, cy, r * 1.6);
+    g.addColorStop(0, "#fff"); g.addColorStop(.55, "#EEE8DC"); g.addColorStop(.62, "rgba(247,244,236,.25)"); g.addColorStop(1, "rgba(247,244,236,0)");
+    ctx.globalAlpha = 1 - clamp((t - 1.05) / .2);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r * 1.6, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+  }
+
+  // הבזק בפיצוץ
+  const flash = Math.exp(-Math.pow((t - 1.12) / .09, 2));
+  if (flash > .01) { ctx.fillStyle = `rgba(255,250,235,${flash * .35})`; ctx.fillRect(0, 0, W, H); }
+
+  if (t < 1.05) return drawCaption(t);
+
+  ctx.globalCompositeOperation = "source-over";
+  const tk = targets;
+  // קווי רשת ב"חכם"
+  const netT = clamp((t - 5.9) / .5) * (1 - clamp((t - 7.0) / .4));
+
+  for (let i = 0; i < N; i++) {
+    const p = parts[i];
+    // מיקום פיצוץ (פרלייט מתפיח: יוצא החוצה ולמעלה)
+    const bt = easeOut(clamp((t - 1.1) / .9)) * (1 + .12 * Math.sin(clamp((t - 1.1) / 1.4) * Math.PI));
+    let x = cx + p.burst[0] * S * .62 * bt, y = cy + p.burst[1] * S * .62 * bt - S * .08 * bt;
+    // רחיפה עדינה ("קל")
+    const fl = Math.sin(t * 1.3 + p.ph) * base * 3 * p.fl;
+    let col = "white", alpha = .9, sz = p.sz;
+
+    // קל
+    let m = easeBack(morph(t, 1.6, 1.3, p.d));
+    if (m > 0) { x = lerp(x, tk.kal[i][0], m); y = lerp(y, tk.kal[i][1] + fl, m); }
+    // ציפה למעלה לפני המעבר (חסר משקל)
+    const lift = easeOut(clamp((t - 2.9) / .5)) * (1 - clamp((t - 3.4) / .4));
+    y -= lift * S * .05 * (.5 + p.fl);
+
+    // ירוק: גל צבע מלמטה + מעבר צורה
+    m = ease(morph(t, 3.2, 1.5, 1 - (tk.kal[i][1] / H)));
+    if (m > 0) { x = lerp(x, tk.yarok[i][0], m); y = lerp(y, tk.yarok[i][1], m); }
+    const wave = clamp((t - 3.25 - (1 - y / H) * .9) / .4);
+    if (wave > 0) col = wave > .5 ? (p.d > .55 ? "leaf" : "green") : "white";
+    // נביטה: גרגירים מקבלים "ניצן" שזז מעלה קצת
+    if (t > 3.9 && t < 5.4) y -= Math.max(0, Math.sin((t - 3.9) * 2.2 + p.ph)) * base * 2.2 * p.fl;
+
+    // חכם: מעבר צורה ואז הצמדה לרשת
+    m = ease(morph(t, 5.3, 1.2, p.d));
+    if (m > 0) { x = lerp(x, tk.hacham[i][0], m); y = lerp(y, tk.hacham[i][1], m); }
+    const snap = ease(clamp((t - 6.3) / .5)) * (1 - clamp((t - 7.3) / .3));
+    if (snap > 0) { x = lerp(x, tk.grid[i][0], snap); y = lerp(y, tk.grid[i][1], snap); }
+    if (t > 5.4 && t < 7.6) col = (i % 7 === 0) ? "green" : (i % 3 === 0 ? "earth" : "white");
+
+    // סמל
+    m = ease(morph(t, 7.4, 1.5, Math.hypot(tk.sym[i][0] - cx, tk.sym[i][1] - SYMY()) / (S * .32)));
+    if (m > 0) { x = lerp(x, tk.sym[i][0], m); y = lerp(y, tk.sym[i][1] + Math.sin(t * 1.1 + p.ph) * base * .6, m); }
+    if (t > 7.6) {
+      const symX = tk.sym[i][0] - cx, symY = tk.sym[i][1] - SYMY(), rr = Math.hypot(symX, symY);
+      const SR = Math.min(S * .26, H * .22), inPetal = rr < SR * .88 && (Math.abs(symX) < SR * .23 || Math.abs(symY) < SR * .23);
+      col = m > .5 ? (inPetal ? "green" : (Math.round(rr) % 3 === 0 ? "leaf" : "earth")) : col;
+    }
+    // יציאה ללולאה
+    const out = clamp((t - 10.4) / .55);
+    if (out > 0) { alpha *= 1 - out; x = lerp(x, cx, ease(out) * .9); y = lerp(y, cy, ease(out) * .9); }
+
+    const spr = sprites[col], s = spr.width * sz;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(spr, x - s / 2, y - s / 2, s, s);
+    p.x = x; p.y = y;
+  }
+
+  // קווי חיבור (רשת "חכמה") — רק בין שכנים קרובים, מעט וקצר
+  if (netT > 0) {
+    ctx.globalAlpha = .3 * netT; ctx.strokeStyle = "rgb(196,245,226)"; ctx.lineWidth = Math.max(1, base * .35);
+    ctx.beginPath();
+    for (let i = 0; i < N; i += 9) {
+      const a = parts[i], b = parts[(i + 9) % N];
+      if (Math.hypot(a.x - b.x, a.y - b.y) < S * .05) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); }
+    }
+    ctx.stroke();
+  }
+  // זוהר: עותק מטושטש של הגרגירים מעל עצמם
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .22; ctx.filter = `blur(${Math.round(base * 5)}px)`;
+  ctx.drawImage(cv, 0, 0); ctx.restore();
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  drawCaption(t);
+}
+
+// טקסט הסלוגן המלא בסיום, וכיתוב "×20" ברגע ההתפחה
+function drawCaption(t) {
+  const base = S / 420;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl";
+  const x20 = clamp((t - .35) / .3) * (1 - clamp((t - 1.0) / .15));
+  if (x20 > 0) {
+    ctx.globalAlpha = x20; ctx.fillStyle = "#F7F4EC"; ctx.font = `500 ${Math.round(base * 17)}px "Rubik"`;
+    ctx.fillText("פרלייט מתפיח עד פי 20", W / 2, H / 2 + base * 58);
+  }
+  const fin = clamp((t - 8.6) / .7) * (1 - clamp((t - 10.3) / .5));
+  if (fin > 0) {
+    const words = ["קל.", "ירוק.", "חכם."], cols = ["#FFFFFF", "#B8F2DC", "#F6D9B5"];
+    ctx.font = `${Math.round(S * (W > H ? .085 : .12))}px "Secular One"`;
+    const gap = S * .03, widths = words.map(w => ctx.measureText(w).width);
+    const total = widths.reduce((a, b) => a + b) + gap * 2;
+    let xr = W / 2 + total / 2;                       // מימין לשמאל
+    words.forEach((w, k) => {
+      const kt = easeOut(clamp((t - 8.6 - k * .18) / .55)) * (1 - clamp((t - 10.3) / .5));
+      ctx.globalAlpha = kt; ctx.fillStyle = cols[k];
+      ctx.textAlign = "right";
+      ctx.fillText(w, xr, H * (W > H ? .8 : .8) + (1 - kt) * base * 14);
+      xr -= widths[k] + gap;
+    });
+    ctx.textAlign = "center";
+    ctx.globalAlpha = fin * .85; ctx.fillStyle = "#EAF7F1"; ctx.font = `500 ${Math.round(S * (W > H ? .03 : .04))}px "Rubik"`;
+    ctx.fillText("אגריקל, מושב הבונים", W / 2, H * .8 + S * (W > H ? .085 : .11));
+  }
+  ctx.globalAlpha = 1;
+}
+
+
+const btn = root.querySelector(".sl-btn");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let playing = !reduce, visible = true, t = reduce ? 9.6 : 0, last = 0, raf = 0;
+function tick(now) {
+  if (last) t += Math.min(.05, (now - last) / 1000);
+  last = now; render(t);
+  raf = playing && visible ? requestAnimationFrame(tick) : 0;
+}
+function go() { if (!raf && playing && visible) { last = 0; raf = requestAnimationFrame(tick); } }
+function setBtn() { btn.textContent = playing ? "עצירת האנימציה" : "הפעלת האנימציה"; btn.setAttribute("aria-pressed", String(!playing)); }
+btn.addEventListener("click", () => { playing = !playing; setBtn(); if (!playing) { cancelAnimationFrame(raf); raf = 0; } else go(); });
+document.fonts.load('40px "Secular One"').then(() => document.fonts.load('500 20px "Rubik"')).then(() => {
+  setup(); render(t); setBtn(); go();
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) go(); }).observe(root);
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(cv.clientWidth * DPR - W) > 2) { setup(); render(t); } }, 200); }).observe(cv);
+});
+})();
+</script>
