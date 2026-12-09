@@ -1,0 +1,123 @@
+# מלאי כתובות האתר הישן (נסרק 09.12.2026)
+
+כל כתובת כאן צריכה עמוד באתר החדש באותה כתובת, או הפניית 301. ✔ = כבר נבנה.
+
+- ✔ /
+- [ ] /category/AGREBAG
+- [ ] /category/AGREMIX
+- [ ] /category/אודות
+- [ ] /category/גלריה
+- [ ] /category/הצהרת-נגישות
+- [ ] /category/ורמיקוליט
+- [ ] /category/ורמיקולייט-פתרון
+- ✔ /category/חקלאות
+- [ ] /category/מוצרים
+- [ ] /category/מוצרים-משלימים
+- [ ] /category/מכלי-חנקן-ובידוד-כראוגני
+- [ ] /category/מצעים-מנותקים
+- [ ] /category/עולמות-ספיחה-וספיחת-נוזלים
+- [ ] /category/עולמות-תעשיית-הבנייה
+- [ ] /category/עולמות-תעשיית-הצבע
+- [ ] /category/פיוריטק
+- [ ] /category/פרוייקטים
+- ✔ /category/פרלייט
+- [ ] /category/פרלייט-פתרון
+- [ ] /category/פתרונות
+- [ ] /category/צור-קשר
+- [ ] /category/תמונות
+- [ ] /category/תערובות-לגינון
+- [ ] /category/תעשייה
+- [ ] /category/תקנים-ואישורים
+- [ ] /en
+- [ ] /en/
+- [ ] /en/category/AGREBAG
+- [ ] /en/category/AGREMIX
+- [ ] /en/category/About-Us
+- [ ] /en/category/Accessibility-Statement
+- [ ] /en/category/Agriculture-solutions
+- [ ] /en/category/Complementary-Products
+- [ ] /en/category/Fields-of-Absorption-and-Adsorption-of-Liquids
+- [ ] /en/category/Fields-of-Construction-Industry
+- [ ] /en/category/Fields-of-Paint-Industry
+- [ ] /en/category/Fully-Detached-Substrates
+- [ ] /en/category/Galleries
+- [ ] /en/category/Gardening-solutions
+- [ ] /en/category/Image-Galleries
+- [ ] /en/category/Industry-Solutions
+- [ ] /en/category/Nitrogen-Tanks-and-Cryogenic-Insulation
+- [ ] /en/category/Perlite
+- [ ] /en/category/Perlite-solution
+- [ ] /en/category/Projects
+- [ ] /en/category/PureTech
+- [ ] /en/category/Solutions
+- [ ] /en/category/Standards-and-Approvals-
+- [ ] /en/category/Vermiculite
+- [ ] /en/category/Vermiculite-solution
+- [ ] /en/category/contact-us
+- [ ] /en/category/products
+- [ ] /en/page/AGREBAG
+- [ ] /en/page/AGRELITE
+- [ ] /en/page/AGREMIX-30-70-
+- [ ] /en/page/AGREMIX-50-25-25-
+- [ ] /en/page/AGREMIX-5050-
+- [ ] /en/page/AGREMIX-60-20-20-
+- [ ] /en/page/AGREMIX-70-30-Lightweight
+- [ ] /en/page/AgreBag-Substrates-for-the-THC-Industry
+- [ ] /en/page/Coconut-
+- [ ] /en/page/Hagaj-Brothers-Towers-project-in-Tel-Aviv
+- [ ] /en/page/Heavy-blend
+- [ ] /en/page/Perlite-206-100-liter
+- [ ] /en/page/Perlite-212-100-liter
+- [ ] /en/page/Perlite-4-100-liter
+- [ ] /en/page/Perlite-4-100-liter-lite
+- [ ] /en/page/PureTech-203
+- [ ] /en/page/PureTech-V1
+- [ ] /en/page/PureTech-V2
+- [ ] /en/page/PureTech-V3
+- [ ] /en/page/Tuff-0-8
+- [ ] /en/page/Tuff-4-8
+- [ ] /en/page/Vermiculite-2-P
+- [ ] /en/page/Vermiculite-2-U
+- [ ] /en/page/Vermiculite-3-P
+- [ ] /en/page/Vermiculite-3-U
+- [ ] /en/page/peat-0-40
+- [ ] /en/page/peat-5-30
+- [ ] /en/page/peat-QTS-Seedlings
+- [ ] /page/AGREBAG
+- [ ] /page/AGRELITE
+- [ ] /page/AGREMIX-30-70-
+- [ ] /page/AGREMIX-50-25-25-
+- [ ] /page/AGREMIX-5050-
+- [ ] /page/AGREMIX-60-20-20-
+- [ ] /page/AGREMIX-70-30-
+- [ ] /page/ורמיקולייט-2-100-ליטר-U
+- [ ] /page/ורמיקולייט-3-100-ליטר
+- [ ] /page/ורמיקולייט-3-100-ליטר-U
+- [ ] /page/טוף
+- [ ] /page/טוף-4-8
+- [ ] /page/כבול-0-40
+- [ ] /page/כבול-5-30
+- [ ] /page/כבול-QTS-Seedlings
+- [ ] /page/כריות-פרלייט
+- [ ] /page/מצע-ורמיקוליט-100-ליטר
+- [ ] /page/פיוריטק-100-ליטר-V1-
+- [ ] /page/פיוריטק-100-ליטר-V2
+- [ ] /page/פיוריטק-100-ליטר-V3
+- [ ] /page/פיוריטק-203-100-ליטר
+- [ ] /page/פרויקט-גינון-פרויקט-מגדלי-האחים
+- [ ] /page/פרלייט-203-100-ליטר
+- [ ] /page/פרלייט-212-100-ליטר
+- [ ] /page/פרלייט-4-100-ליטר
+- [ ] /page/פרלייט-קל-4-100-ליטר
+- [ ] /page/קוקוס
+- [ ] /page/תערובת-כבדה
+
+## קבצי PDF שמקושרים מהאתר
+- /editor/assets/p1973209108_FFPDF-English-80705.pdf
+- /editor/assets/p1973209109_FFPDF-Hebrew-80705.pdf
+- /editor/assets/p1973209110_FFPDF-IQNET-80705.pdf
+- /editor/assets/היתר יצרן מקומי F688 שנת 2023.pdf
+- /editor/assets/היתר תו ירוק.pdf
+- /editor/assets/רשיון עסק.pdf
+- /editor/assets/תעודת רישום תכשיר אורגני- ורמיקולייט.pdf
+- /editor/assets/תעודת רישום תכשיר אורגני- פרלייט.pdf
