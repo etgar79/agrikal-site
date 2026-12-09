@@ -1,0 +1,108 @@
+---
+import Base from "../../layouts/Base.astro";
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="חקלאות: מצעים מנותקים וחצי מנותקים - אגריקל" description="פרלייט במצעים מנותקים, במצעים חצי מנותקים ובתעלות הזנה במטעים. אגריקל, הבונים.">
+<div class="stage">
+  <header class="pill">
+    <span class="logo-chip"><img src={b+"/img/logo.png"} alt="אגריקל"></span>
+    <nav aria-label="ראשי"><a href={b+"/category/מוצרים"}>מוצרים</a><a href={b+"/category/פתרונות"} aria-current="page">פתרונות</a><a href={b+"/category/פרוייקטים"}>פרויקטים</a><a href={b+"/category/תקנים-ואישורים"}>תקנים ואישורים</a><a href={b+"/category/אודות"}>אודות</a></nav>
+    <a class="btn" href="tel:04-6299515">התקשרו</a>
+  </header>
+  <nav class="crumbs" aria-label="מיקום"><a href={b+"/"}>דף הבית</a><span aria-hidden="true">/</span><a href={b+"/category/פתרונות"}>פתרונות</a><span aria-hidden="true">/</span><span>חקלאות</span></nav>
+  <div class="intro">
+    <h1 class="d">חקלאות</h1>
+    <p>פרלייט במצעים מנותקים ובמצעים חצי מנותקים: אינרטי, קל משקל, מחזיק מים היטב ולא פוגע באוורור השורשים.</p>
+  </div>
+  <div class="hero-ph">
+    <img src={b+"/img/agri-rows.webp"} alt="שורות חסה במצע מנותק">
+    <nav class="jump" aria-label="בעמוד"><a href="#m1">מצעים מנותקים</a><a href="#m2">מצעים חצי מנותקים</a></nav>
+  </div>
+</div>
+
+<section class="sec" id="m1" aria-labelledby="m1-h">
+  <h2 id="m1-h" class="d">מצעים מנותקים</h2>
+  <div class="method">
+    <figure><img src={b+"/img/strawberry-sleeve.webp"} alt="תותים בשרוול פרלייט"></figure>
+    <div class="body">
+      <p>יותר ויותר חקלאים עוברים למצע מנותק בגלל קרקע באיכות ירודה, מחלות קרקע ורצון לשלוט טוב יותר בגידול. הגידול במצע מנותק נותן יבול איכותי בכמות גבוהה.</p>
+      <p>הפרלייט מתאים לזה במיוחד: הוא אינרטי, קל משקל ומחזיק מים ברמה טובה, בלי לפגוע באוורור.</p>
+      <h3>איך מיישמים</h3>
+      <ul class="chips"><li>בתפזורת</li><li>במארזים</li><li>בשרוולי פרלייט</li><li>בתבניות קלקר</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="m2" aria-labelledby="m2-h">
+  <h2 id="m2-h" class="d">מצעים חצי מנותקים</h2>
+  <div class="method flip">
+    <figure><img src={b+"/img/semi-detached.webp"} alt="חממה עם שורות שתילה בקרקע"></figure>
+    <div class="body">
+      <p>חלופה משתלמת, מהירה ומעשית למצע מנותק: נהנים מהיתרונות של הפרלייט בלי מארזים. מתאים לירקות ולפרחי קטיף.</p>
+      <h3>חמישה שלבים</h3>
+      <ol class="steps"><li>מרחיבים את בור השתילה</li><li>שופכים פרלייט</li><li>מרטיבים את הבור</li><li>מדשנים את המצע</li><li>שותלים</li></ol>
+      <div class="trench">
+        <h3>תעלות הזנה במטעים</h3>
+        <p>חופרים תעלה, שופכים פרלייט ומחפים. ההשקיה והדישון נעשים על התעלה, ונוצרת מערכת שורשים חדשה בפרלייט, בנוסף לזו שבקרקע.</p>
+        <ul class="chips"><li>מנגו</li><li>אפרסק</li><li>שקדים</li><li>אבוקדו</li><li>כרמים</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pr-h">
+  <h2 id="pr-h" class="d">מוצרים לחקלאות</h2>
+  <ul class="prods">
+    <li><a href={b+"/category/פרלייט"}><b>פרלייט</b><span>פרלייט 4, 4 קל, 206 ו-212 · שקים של 100 ליטר</span><i aria-hidden="true">›</i></a></li>
+    <li><a href={b+"/category/AGREBAG"}><b>AGREBAG</b><span>בד גיאוטכני ופרלייט לירקות, תבלינים, מטעים ופרחים</span><i aria-hidden="true">›</i></a></li>
+    <li><a href={b+"/category/AGREMIX"}><b>AGREMIX</b><span>תערובות לגידולים מיוחדים</span><i aria-hidden="true">›</i></a></li>
+  </ul>
+</section>
+
+<section class="talk" id="talk">
+  <div><h2 class="d">מתכננים מעבר למצע מנותק?</h2><p>השאירו פרטים, ומומחה של אגריקל יחזור אליכם בהקדם.</p></div>
+  <form data-preview-form>
+    <label class="field">שם<input autocomplete="name"></label>
+    <label class="field">טלפון<input type="tel" autocomplete="tel" inputmode="tel"></label>
+    <button class="btn">דבר עם מומחה</button>
+  </form>
+</section>
+<footer class="foot">אגריקל · מושב הבונים, ד.נ. חוף כרמל 30845 · טל. <a class="ltr" href="tel:04-6299515">04-6299515</a> · <a class="ltr" href="tel:04-6299517">04-6299517</a></footer>
+</Base>
+<style>
+/* עמוד תחום — חקלאות */
+.hero-ph { position: relative; isolation: isolate; margin: 6px 12px 0; border-radius: 18px; overflow: hidden; min-height: 230px; display: grid; align-content: end; padding: 18px; }
+.hero-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-ph::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(27 20 13 / .8), rgb(27 20 13 / 0) 55%); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { background: rgb(247 244 236 / .94); color: #2B2118; border-radius: 9999px; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; }
+
+.method { display: grid; gap: 18px; margin-top: 18px; }
+.method figure img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; }
+.method .body { display: grid; gap: 12px; }
+.method p { max-width: 60ch; }
+.method h3 { font: 400 1.15rem "Secular One"; color: var(--earth); margin-top: 6px; }
+
+.steps { list-style: none; counter-reset: s; display: grid; gap: 8px; margin-top: 4px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 9999px; display: grid; place-items: center; background: var(--fill); color: var(--primary); font-weight: 700; }
+
+.trench { background: var(--earth); color: var(--earth-fg); border-radius: 18px; padding: 22px 20px; display: grid; gap: 10px; margin-top: 6px; }
+.trench h3 { color: inherit; margin: 0; }
+.trench p { opacity: .9; }
+.trench .chips li { background: transparent; border-color: rgb(247 244 236 / .35); color: inherit; }
+@media (prefers-color-scheme: dark) { .trench .chips li { border-color: rgb(21 17 12 / .35); } }
+
+.prods { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
+.prods a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; min-height: 76px; }
+.prods b { font: 400 1.35rem "Secular One"; color: var(--earth); }
+.prods span { color: var(--muted); font-size: .92rem; grid-column: 1; }
+.prods i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--primary); font-size: 1.4rem; }
+
+@media (min-width: 900px) {
+  .hero-ph { width: min(1200px, 100% - 80px); margin: 6px auto 0; min-height: 380px; padding: 28px; }
+  .method { grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+  .method.flip figure { order: 2; }
+  .prods { grid-template-columns: repeat(3, 1fr); }
+}
+</style>

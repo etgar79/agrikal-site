@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="העמוד עוד בבנייה - אגריקל" description="העמוד הזה עוד לא עבר לאתר החדש.">
+<div class="stage">
+  <header class="pill">
+    <a class="logo-chip" href={b + "/"}><img src={b + "/img/logo.png"} alt="אגריקל - לדף הבית"></a>
+    <a class="btn" href="tel:04-6299515">התקשרו</a>
+  </header>
+  <div class="intro" style="padding-block:48px 40px">
+    <h1 class="d">העמוד הזה עוד בבנייה</h1>
+    <p>זו גרסת תצוגה של האתר החדש. בינתיים אפשר לראות את העמוד באתר הנוכחי.</p>
+    <p><a class="btn go" id="old" href="https://www.agrekal.co.il/">לעמוד באתר הנוכחי</a></p>
+  </div>
+</div>
+<script is:inline>
+  // אותה כתובת באתר הנוכחי (הכתובות נשמרו זהות)
+  var base = location.pathname.split("/")[1] === "agrikal-site" ? "/agrikal-site" : "";
+  document.getElementById("old").href = "https://www.agrekal.co.il" + location.pathname.replace(base, "");
+</script>
+</Base>

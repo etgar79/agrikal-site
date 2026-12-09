@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="פרלייט: מצעי גידול על בסיס פרלייט - אגריקל" description="פרלייט של אגריקל: שקים של 100 ליטר בגדלי גרגר 4, 4 קל, 206 ו-212, מדריך לבחירת גודל ושאלות נפוצות.">
+<div class="stage">
+  <header class="pill">
+    <span class="logo-chip"><img src={b+"/img/logo.png"} alt="אגריקל"></span>
+    <nav aria-label="ראשי"><a href={b+"/category/מוצרים"} aria-current="page">מוצרים</a><a href={b+"/category/פתרונות"}>פתרונות</a><a href={b+"/category/פרוייקטים"}>פרויקטים</a><a href={b+"/category/תקנים-ואישורים"}>תקנים ואישורים</a><a href={b+"/category/אודות"}>אודות</a></nav>
+    <a class="btn" href="tel:04-6299515">התקשרו</a>
+  </header>
+  <nav class="crumbs" aria-label="מיקום"><a href={b+"/"}>דף הבית</a><span aria-hidden="true">/</span><a href={b+"/category/מוצרים"}>מוצרים</a><span aria-hidden="true">/</span><span>פרלייט</span></nav>
+  <div class="intro">
+    <h1 class="d">פרלייט</h1>
+    <p>מינרל וולקני שנוצר כשלבה פוגשת את מי הים ומתקררת מהר. במפעל מחממים אותו לטמפרטורות גבוהות מאוד, המים שבתוכו מתאדים, והסלע הופך לגרגירים נקבוביים וקלים מאוד. תהליך שמזכיר הכנת פופקורן.</p>
+  </div>
+  <div class="mat" role="img" aria-label="פרלייט מותפח בתקריב"><span class="lbl">עד פי 20 בהתפחה</span><span class="x" dir="ltr">×20</span></div>
+</div>
+
+<section class="sec" aria-labelledby="b-h">
+  <h2 id="b-h" class="d">מוצרי פרלייט</h2>
+  <p class="lead">שקים של 100 ליטר, בגדלי גרגר שונים.</p>
+  <div class="bags">
+    <a href={b+"/page/פרלייט-4-100-ליטר"}><img src={b+"/img/bag-perlite-4.webp"} alt=""><div><b>פרלייט 4</b><span>100 ליטר · לצפייה במוצר</span></div></a>
+    <a href={b+"/page/פרלייט-קל-4-100-ליטר"}><img src={b+"/img/bag-perlite-4-light.webp"} alt=""><div><b>פרלייט 4 קל</b><span>100 ליטר · לצפייה במוצר</span></div></a>
+    <a href={b+"/page/פרלייט-203-100-ליטר"}><img src={b+"/img/bag-perlite-206.webp"} alt=""><div><b>פרלייט 206</b><span>100 ליטר · לצפייה במוצר</span></div></a>
+    <a href={b+"/page/פרלייט-212-100-ליטר"}><img src={b+"/img/bag-perlite-212.webp"} alt=""><div><b>פרלייט 212</b><span>100 ליטר · לצפייה במוצר</span></div></a>
+  </div>
+</section>
+
+<div class="sec twocol">
+  <section aria-labelledby="g-h">
+    <h2 id="g-h" class="d">איזה גודל גרגר מתאים לכם</h2>
+    <div class="grain">
+      <div class="dots" aria-hidden="true"><i style="width:30px;height:30px"></i><i style="width:22px;height:22px"></i><i style="width:15px;height:15px"></i><i style="width:9px;height:9px"></i></div>
+      <div class="scale"><span>גס</span><span class="bar" aria-hidden="true"></span><span>עדין</span></div>
+      <dl>
+        <div><dt>גרגר גס יותר</dt><dd>יותר אוויר, פחות תאחיזת מים. מתאים לצמחים שאוהבים מצע יבש יותר ולכלים גדולים.</dd></div>
+        <div><dt>גרגר עדין יותר</dt><dd>יותר תאחיזת מים. מתאים לצמחים שאוהבים סביבה רטובה ולתאים קטנים.</dd></div>
+        <div><dt>תערובת של כל הגדלים</dt><dd>כל היתרונות יחד.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section aria-labelledby="q-h">
+    <h2 id="q-h" class="d">שאלות נפוצות</h2>
+    <div class="faq">
+      <details open><summary>האם פרלייט הוא דשן?</summary><p>לא. פרלייט הוא אגרגט מינרלי. אחרי ההתפחה בחום הוא אינרטי, נקבובי וקל משקל.</p></details>
+      <details><summary>האם פרלייט אורגני?</summary><p>הפרלייט הוא סלע מינרלי ולכן לא נכנס להגדרה "אורגני", אבל רוב נותני האישורים מאשרים אותו לגידול אורגני.</p></details>
+      <details><summary>אפשר להשתמש בו בשדה פתוח?</summary><p>בהחלט. היתרונות משתנים לפי גודל הגרגר, סוג הגידול והקרקע המקומית.</p></details>
+      <details><summary>כמה זמן הוא נשאר פעיל?</summary><p>פרלייט הוא סלע שלא מתפרק. באקלים עם כפור הוא יכול להישבר לרסיסים קטנים יותר.</p></details>
+      <details><summary>אפשר למחזר פרלייט?</summary><p>כן. אפשר לעקר אותו בקיטור, לנפות או לחטא, ולהשתמש בו שוב לכמה מחזורי גידול.</p></details>
+      <details><summary>איך מונעים אבק?</summary><p>מוסיפים מעט מים בזמן השימוש או בפתיחת השק. לא יותר מדי, כי השק נעשה כבד.</p></details>
+    </div>
+  </section>
+</div>
+
+<section class="sec" aria-labelledby="u-h">
+  <h2 id="u-h" class="d">שימושים</h2>
+  <div class="uses">
+    <div><h3>חקלאות</h3><ul class="chips"><li>מצעים מנותקים</li><li>השרשה</li><li>מצעי גידול לזרעים</li><li>מטייבי אדמה</li></ul></div>
+    <div><h3>גינון</h3><ul class="chips"><li>מארזים לגידול שתילים</li><li>שינוע שתילים</li><li>הידרופוניקה</li><li>גידול פרחים</li></ul></div>
+    <div><h3>תעשייה</h3><ul class="chips"><li>מארזים לגידול שתילים</li><li>הידרופוניקה</li><li>מטייבי אדמה</li></ul></div>
+  </div>
+</section>
+
+<section class="talk" id="talk">
+  <div><h2 class="d">לא בטוחים איזה פרלייט מתאים?</h2><p>השאירו פרטים, ומומחה של אגריקל יחזור אליכם בהקדם.</p></div>
+  <form data-preview-form>
+    <label class="field">שם<input autocomplete="name"></label>
+    <label class="field">טלפון<input type="tel" autocomplete="tel" inputmode="tel"></label>
+    <button class="btn">דבר עם מומחה</button>
+  </form>
+</section>
+<footer class="foot">אגריקל · מושב הבונים, ד.נ. חוף כרמל 30845 · טל. <a class="ltr" href="tel:04-6299515">04-6299515</a> · <a class="ltr" href="tel:04-6299517">04-6299517</a></footer>
+</Base>
+<style>
+/* עמוד מוצר — פרלייט */
+.mat { position: relative; margin: 6px 12px 0; border-radius: 18px; overflow: hidden; min-height: 210px;
+  background-position: center; background-size: cover; }
+.mat .x { position: absolute; inset-inline-end: 16px; bottom: 12px; font: 400 clamp(4rem, 20vw, 8rem)/.85 "Secular One"; color: #F7F4EC; text-shadow: 0 2px 24px rgb(0 0 0 / .4); }
+.mat .lbl { position: absolute; inset-inline-start: 14px; top: 14px; background: #F7F4EC; color: #2B2118; border-radius: 9999px; padding: 4px 12px; font-size: .85rem; }
+
+.bags { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.bags a { background: #fff; color: #2B2118; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; display: grid; }
+.bags img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.bags div { padding: 10px 12px 14px; display: grid; gap: 2px; border-top: 1px solid #EFE9DC; }
+.bags b { font: 400 1.25rem "Secular One"; }
+.bags span { font-size: .85rem; color: #6B5A4A; }
+
+.grain { margin-top: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: grid; gap: 16px; }
+.scale { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-size: .9rem; color: var(--muted); }
+.scale .bar { height: 14px; border-radius: 9999px; background: linear-gradient(to left, var(--earth), var(--accent)); position: relative; }
+.dots { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
+.dots i { display: block; border-radius: 9999px; background: var(--secondary); border: 1px solid var(--border); }
+.grain dl { display: grid; gap: 12px; }
+.grain dt { font-weight: 500; }
+.grain dd { color: var(--muted); font-size: .95rem; }
+
+.faq { margin-top: 18px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { list-style: none; cursor: pointer; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 500; padding: 8px 0; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.5rem; color: var(--primary); line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq p { color: var(--muted); padding: 0 0 18px; max-width: 64ch; }
+
+.twocol { display: grid; gap: 56px; }
+.uses { display: grid; gap: 18px; margin-top: 18px; }
+.uses h3 { font: 400 1.3rem "Secular One"; color: var(--earth); }
+
+@media (min-width: 900px) {
+  .mat { width: min(1200px, 100% - 80px); margin: 6px auto 0; min-height: 300px; }
+  .bags { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .uses { grid-template-columns: repeat(3, 1fr); }
+}
+</style>

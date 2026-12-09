@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="מצעי גידול: פרלייט, ורמיקוליט ותערובות שתילה - אגריקל" description="אגריקל, מפעל במושב הבונים מאז 1950: פרלייט, ורמיקוליט ומצעי גידול לחקלאות, לגינון ולתעשייה.">
+<div class="stage">
+  <header class="pill">
+    <span class="logo-chip"><img src={b+"/img/logo.png"} alt="אגריקל"></span>
+    <nav aria-label="ראשי"><a href={b+"/category/מוצרים"}>מוצרים</a><a href={b+"/category/פרוייקטים"}>פרויקטים</a><a href={b+"/category/תקנים-ואישורים"}>תקנים ואישורים</a><a href={b+"/category/אודות"}>אודות</a></nav>
+    <a class="btn" href="tel:04-6299515">התקשרו</a>
+  </header>
+  <div class="intro">
+    <h1 class="d">מצע פתרונות לחקלאות, לגינון ולתעשייה</h1>
+    <p>פרלייט, ורמיקוליט ותערובות שתילה ממפעל אגריקל במושב הבונים, מאז 1950. בחרו תחום, ונראה לכם מה מתאים.</p>
+  </div>
+  <nav class="panels" aria-label="תחומים">
+    <a href={b+"/category/חקלאות"}><img src={b+"/img/agri-rows.webp"} alt=""><span class="go" aria-hidden="true">›</span><b>חקלאות</b><span>מצעים מנותקים, שרוולי פרלייט ו-AGREBAG</span></a>
+    <a href={b+"/category/תערובות-לגינון"}><img src={b+"/img/park.webp"} alt=""><span class="go" aria-hidden="true">›</span><b>גינון</b><span>פארקים, גגות וקירות ירוקים, תערובות לגינון</span></a>
+    <a href={b+"/category/תעשייה"}><img src={b+"/img/green-wall.webp"} alt=""><span class="go" aria-hidden="true">›</span><b>תעשייה ובנייה</b><span>בידוד, בנייה ירוקה ואיכות הסביבה</span></a>
+  </nav>
+  <div class="proof"><span><b>ISO-9001</b></span><span><b>תו ירוק</b></span><span>חבר המועצה הישראלית לבנייה ירוקה</span><span>המפעל היחיד בישראל ברישיון לפרלייט וורמיקולייט</span></div>
+</div>
+
+<section class="mat" aria-labelledby="m-h">
+  <h2 id="m-h" class="d">שני חומרים וולקניים, מותפחים אצלנו במפעל</h2>
+  <div class="duo">
+    <article><div class="tx" style={"background-image:url("+b+"/img/perlite-macro.webp)"} role="img" aria-label="פרלייט בתקריב"></div>
+      <div class="bd"><h3>פרלייט</h3><p>סלע וולקני שנוצר כשלבה פוגשת את מי הים. בחימום במפעל הגרגירים תופחים עד פי 20.</p><a href={b+"/category/פרלייט"}>על הפרלייט ←</a></div></article>
+    <article><div class="tx" style={"background-image:url("+b+"/img/vermiculite-macro.webp)"} role="img" aria-label="ורמיקוליט בתקריב"></div>
+      <div class="bd"><h3>ורמיקוליט</h3><p>מינרל זהוב ממקור וולקני. אחרי התפחת בזק הוא הופך אוורירי, ומשקלו המרחבי יורד בצורה ניכרת.</p><a href={b+"/category/ורמיקוליט"}>על הורמיקוליט ←</a></div></article>
+  </div>
+  <div class="brands">
+    <a href={b+"/category/AGREBAG"}><img src={b+"/img/wm-agrebag.webp"} alt="AGREBAG"></a>
+    <a href={b+"/category/AGREMIX"}><img src={b+"/img/wm-agremix.webp"} alt="AGREMIX"></a>
+    <a href={b+"/category/פיוריטק"}>פיוריטק</a><a href={b+"/category/מוצרים-משלימים"}>מוצרים משלימים</a>
+  </div>
+</section>
+
+<section class="talk" id="talk">
+  <div><h2 class="d">המומחים של אגריקל תמיד לשירותכם</h2><p>השאירו פרטים, ונציג יחזור אליכם בהקדם.</p></div>
+  <form data-preview-form>
+    <label class="field">שם<input autocomplete="name"></label>
+    <label class="field">טלפון<input type="tel" autocomplete="tel" inputmode="tel"></label>
+    <button class="btn">דבר עם מומחה</button>
+  </form>
+</section>
+<footer class="foot">אגריקל · מושב הבונים, ד.נ. חוף כרמל 30845 · טל. <a class="ltr" href="tel:04-6299515">04-6299515</a> · <a class="ltr" href="tel:04-6299517">04-6299517</a></footer>
+</Base>
+<style>
+/* כיוון ג — "שלושה שדות": המסך הראשון הוא שלושת התחומים עצמם, בפאנלים של צילום; ניווט-גלולה צף (רפרנס: Kombai hero-web-373 Alpenglow) */
+body { background: var(--background); }
+.stage { position: relative; background: #1B140D; color: #F7F4EC; padding-bottom: 22px; }
+.pill { position: sticky; top: 10px; z-index: 5; margin: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: rgb(247 244 236 / .96); color: #2B2118; border-radius: 9999px; padding: 6px 6px 6px 6px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
+.pill .logo-chip { padding: 2px 10px; } .pill .logo-chip img { height: 30px; }
+.pill nav { display: none; gap: 2px; }
+.pill nav a { text-decoration: none; padding: 9px 14px; border-radius: 9999px; font-size: .95rem; }
+.pill .btn { min-height: 44px; padding: 0 18px; background: #067A5C; color: #fff; }
+
+.intro { padding: 26px 20px 18px; display: grid; gap: 10px; }
+.intro h1 { font-size: clamp(2.2rem, 10vw, 4.6rem); max-width: 16ch; }
+.intro p { color: #D9CEB8; max-width: 52ch; }
+
+.panels { display: grid; gap: 8px; padding: 0 12px; }
+.panels a { position: relative; isolation: isolate; display: grid; align-content: end; min-height: 190px; border-radius: 18px; overflow: hidden;
+  text-decoration: none; color: #F7F4EC; padding: 18px; }
+.panels img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease-out; }
+.panels a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(27 20 13 / .9) 0%, rgb(27 20 13 / .15) 65%); }
+.panels a:hover img { transform: scale(1.04); }
+.panels b { font: 400 2rem/1.05 "Secular One"; }
+.panels span { color: #E0D6C2; font-size: .92rem; margin-top: 4px; }
+.panels .go { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; border-radius: 9999px; display: grid; place-items: center;
+  background: rgb(247 244 236 / .92); color: #2B2118; font-size: 1.3rem; }
+.panels .tag { justify-self: start; font-size: .78rem; border-radius: 9999px; padding: 2px 10px; margin-bottom: 8px; background: rgb(247 244 236 / .9); color: #2B2118; }
+
+.proof { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 18px 20px 0; color: #CDBFA6; font-size: .88rem; }
+.proof b { color: #F7F4EC; font-weight: 500; }
+
+.mat { padding: 56px 20px; display: grid; gap: 28px; }
+.mat h2 { font-size: clamp(1.9rem, 7vw, 2.8rem); color: var(--earth); }
+.duo { display: grid; gap: 14px; }
+.duo article { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: grid; }
+.duo .tx { height: 150px; background-size: cover; background-position: center; }
+.duo .bd { padding: 18px 18px 20px; display: grid; gap: 8px; }
+.duo h3 { font: 400 1.5rem "Secular One"; color: var(--earth); }
+.duo p { color: var(--muted); font-size: .96rem; }
+.duo a { color: var(--primary); font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.brands { display: flex; flex-wrap: wrap; gap: 10px; }
+.brands a { display: inline-flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 9999px;
+  padding: 8px 16px 8px 10px; text-decoration: none; min-height: 52px; }
+.brands img { height: 24px; width: auto; }
+@media (prefers-color-scheme: dark) { .brands a { background: #F7F4EC; color: #2B2118; border-color: transparent; } }
+
+.talk { margin: 0 12px 12px; background: #067A5C; color: #fff; border-radius: 22px; padding: 30px 20px; display: grid; gap: 16px; }
+@media (prefers-color-scheme: dark) { .talk { background: #0F3F31; } }
+.talk h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+.talk p { opacity: .9; }
+.talk form { display: grid; gap: 12px; }
+.talk .field { color: #E6F5EF; }
+.talk .field input { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .35); color: #fff; }
+.talk .btn { background: #F7F4EC; color: #2B2118; width: 100%; }
+.foot { padding: 14px 20px 40px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+
+@media (min-width: 900px) {
+  .pill { width: min(1200px, 100% - 80px); margin-inline: auto; top: 16px; } .pill nav { display: flex; }
+  .stage { padding: 16px 0 28px; }
+  .intro { width: min(1200px, 100% - 80px); margin-inline: auto; padding: 40px 0 24px; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 48px; }
+  .panels { width: min(1200px, 100% - 80px); margin-inline: auto; padding: 0; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .panels a { min-height: 470px; padding: 26px; }
+  .proof { width: min(1200px, 100% - 80px); margin-inline: auto; padding-inline: 0; }
+  .mat { width: min(1200px, 100% - 80px); margin-inline: auto; padding: 80px 0; grid-template-columns: 1fr 2fr; align-items: start; gap: 48px; }
+  .duo { grid-template-columns: 1fr 1fr; } .duo .tx { height: 200px; }
+  .mat .brands { grid-column: 2; }
+  .talk { width: min(1200px, 100% - 80px); margin-inline: auto; grid-template-columns: 1fr 1fr; padding: 48px; gap: 40px; align-items: center; }
+  .foot { width: min(1200px, 100% - 80px); margin-inline: auto; padding-inline: 0; }
+}
+</style>

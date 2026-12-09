@@ -1,0 +1,47 @@
+---
+import "../styles/site.css";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+// תצוגה מקדימה ב-GitHub Pages: לא לאנדקס עד שהאתר עובר לדומיין האמיתי
+const preview = import.meta.env.PUBLIC_PREVIEW !== "false";
+const site = "https://www.agrekal.co.il";
+const path = decodeURIComponent(Astro.url.pathname.replace(b, "") || "/");
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+{preview && <meta name="robots" content="noindex, nofollow">}
+<link rel="canonical" href={site + path}>
+<link rel="icon" href={b + "/favicon.png"}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:locale" content="he_IL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org", "@type": "Organization", name: "אגריקל", alternateName: "Agrekal", url: site,
+  foundingDate: "1950", telephone: "+972-4-6299515",
+  address: { "@type": "PostalAddress", streetAddress: "מושב הבונים, ד.נ. חוף כרמל", postalCode: "30845", addressCountry: "IL" },
+  sameAs: ["https://www.facebook.com/Agrekal", "https://www.linkedin.com/company/agrekal", "https://www.youtube.com/channel/UCYttAOFo9bbUGKmhwVqD15Q"]
+})}></script>
+</head>
+<body>
+<slot />
+<script>
+  // טופס בתצוגה: עדיין לא מחובר לשליחה. מראים הודעה ברורה במקום לשלוח.
+  for (const f of document.querySelectorAll<HTMLFormElement>("form[data-preview-form]")) {
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const btn = f.querySelector("button");
+      if (btn) btn.textContent = "בגרסת התצוגה הטופס עוד לא שולח. התקשרו 04-6299515";
+    });
+  }
+</script>
+</body>
+</html>

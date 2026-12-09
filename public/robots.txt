@@ -1,0 +1,3 @@
+# תצוגה מקדימה: לא לאנדקס. יוחלף במעבר לדומיין agrekal.co.il
+User-agent: *
+Disallow: /
