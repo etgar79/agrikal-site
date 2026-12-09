@@ -1,0 +1,14 @@
+---
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+interface Props { heading?: string; text?: string }
+const { heading = "רוצים התאמה לגידול שלכם?", text = "השאירו פרטים, ומומחה של אגריקל יחזור אליכם בהקדם." } = Astro.props;
+---
+<section class="talk" id="talk">
+  <div><h2 class="d">{heading}</h2><p>{text}</p></div>
+  <form data-preview-form>
+    <label class="field">שם<input name="name" autocomplete="name" required aria-required="true"></label>
+    <label class="field">טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true"></label>
+    <button class="btn">דבר עם מומחה</button>
+    <p class="privacy-note">הפרטים ישמשו רק כדי לחזור אליכם בנוגע לפנייה. אינכם חייבים למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. <a href={b+"/category/מדיניות-פרטיות"}>מדיניות הפרטיות</a></p>
+  </form>
+</section>

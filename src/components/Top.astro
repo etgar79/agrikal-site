@@ -1,0 +1,29 @@
+---
+// במה כהה: תפריט-גלולה, פירורי לחם, כותרת ופתיח (שפת כיוון ג)
+interface Props { crumbs?: { name: string; href: string }[]; h1: string; lead?: string; current?: string }
+const { crumbs = [], h1, lead, current } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nav = [
+  ["מוצרים", "/category/מוצרים"], ["פתרונות", "/category/פתרונות"], ["פרויקטים", "/category/פרוייקטים"],
+  ["תקנים ואישורים", "/category/תקנים-ואישורים"], ["אודות", "/category/אודות"], ["צור קשר", "/category/צור-קשר"],
+];
+const cur = current ?? crumbs[1]?.href ?? "";
+---
+<div class="stage">
+  <header class="pill">
+    <a class="logo-chip" href={b + "/"}><img src={b + "/img/logo.png"} alt="אגריקל, לדף הבית"></a>
+    <nav aria-label="ראשי">{nav.map(([n, h]) => <a href={b + h} aria-current={cur === h ? "page" : undefined}>{n}</a>)}</nav>
+    <a class="btn" href="tel:04-6299515">התקשרו</a>
+  </header>
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="מיקום">
+      {crumbs.map((c) => <><a href={b + (c.href === "/" ? "/" : c.href)}>{c.name}</a><span aria-hidden="true">/</span></>)}
+      <span>{h1}</span>
+    </nav>
+  )}
+  <div class="intro" id="content" tabindex="-1">
+    <h1 class="d">{h1}</h1>
+    {lead && <p>{lead}</p>}
+  </div>
+  <slot />
+</div>

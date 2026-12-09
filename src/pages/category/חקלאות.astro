@@ -1,16 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Foot from "../../components/Foot.astro";
 const b = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 <Base title="חקלאות: מצעים מנותקים וחצי מנותקים - אגריקל" description="פרלייט במצעים מנותקים, במצעים חצי מנותקים ובתעלות הזנה במטעים. אגריקל, הבונים.">
 <div class="stage">
   <header class="pill">
-    <span class="logo-chip"><img src={b+"/img/logo.png"} alt="אגריקל"></span>
-    <nav aria-label="ראשי"><a href={b+"/category/מוצרים"}>מוצרים</a><a href={b+"/category/פתרונות"} aria-current="page">פתרונות</a><a href={b+"/category/פרוייקטים"}>פרויקטים</a><a href={b+"/category/תקנים-ואישורים"}>תקנים ואישורים</a><a href={b+"/category/אודות"}>אודות</a></nav>
+    <a class="logo-chip" href={b+"/"}><img src={b+"/img/logo.png"} alt="אגריקל, לדף הבית"></a>
+    <nav aria-label="ראשי"><a href={b+"/category/מוצרים"}>מוצרים</a><a href={b+"/category/פתרונות"} aria-current="page">פתרונות</a><a href={b+"/category/פרוייקטים"}>פרויקטים</a><a href={b+"/category/תקנים-ואישורים"}>תקנים ואישורים</a><a href={b+"/category/אודות"}>אודות</a><a href={b+"/category/צור-קשר"}>צור קשר</a></nav>
     <a class="btn" href="tel:04-6299515">התקשרו</a>
   </header>
   <nav class="crumbs" aria-label="מיקום"><a href={b+"/"}>דף הבית</a><span aria-hidden="true">/</span><a href={b+"/category/פתרונות"}>פתרונות</a><span aria-hidden="true">/</span><span>חקלאות</span></nav>
-  <div class="intro">
+  <div class="intro" id="content" tabindex="-1">
     <h1 class="d">חקלאות</h1>
     <p>פרלייט במצעים מנותקים ובמצעים חצי מנותקים: אינרטי, קל משקל, מחזיק מים היטב ולא פוגע באוורור השורשים.</p>
   </div>
@@ -62,12 +63,13 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, "");
 <section class="talk" id="talk">
   <div><h2 class="d">מתכננים מעבר למצע מנותק?</h2><p>השאירו פרטים, ומומחה של אגריקל יחזור אליכם בהקדם.</p></div>
   <form data-preview-form>
-    <label class="field">שם<input autocomplete="name"></label>
-    <label class="field">טלפון<input type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label class="field">שם<input name="name" autocomplete="name" required aria-required="true"></label>
+    <label class="field">טלפון<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true"></label>
     <button class="btn">דבר עם מומחה</button>
+    <p class="privacy-note">הפרטים ישמשו רק כדי לחזור אליכם בנוגע לפנייה. אינכם חייבים למסור אותם, אבל בלעדיהם לא נוכל לחזור אליכם. <a href={b+"/category/מדיניות-פרטיות"}>מדיניות הפרטיות</a></p>
   </form>
 </section>
-<footer class="foot">אגריקל · מושב הבונים, ד.נ. חוף כרמל 30845 · טל. <a class="ltr" href="tel:04-6299515">04-6299515</a> · <a class="ltr" href="tel:04-6299517">04-6299517</a></footer>
+<Foot slot="after" />
 </Base>
 <style>
 /* עמוד תחום — חקלאות */

@@ -1,0 +1,23 @@
+---
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+const cols = [
+  ["פתרונות", [["חקלאות", "/category/חקלאות"], ["גינון", "/category/תערובות-לגינון"], ["תעשייה", "/category/תעשייה"]]],
+  ["מוצרים", [["פרלייט", "/category/פרלייט"], ["ורמיקוליט", "/category/ורמיקוליט"], ["AGREBAG", "/category/AGREBAG"], ["AGREMIX", "/category/AGREMIX"], ["פיוריטק", "/category/פיוריטק"], ["מוצרים משלימים", "/category/מוצרים-משלימים"]]],
+  ["החברה", [["אודות", "/category/אודות"], ["פרויקטים", "/category/פרוייקטים"], ["תמונות", "/category/תמונות"], ["תקנים ואישורים", "/category/תקנים-ואישורים"], ["צור קשר", "/category/צור-קשר"], ["הצהרת נגישות", "/category/הצהרת-נגישות"], ["מדיניות פרטיות", "/category/מדיניות-פרטיות"]]],
+] as const;
+---
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-co">
+      <img src={b + "/img/logo.png"} alt="אגריקל" width="140">
+      <p>מושב הבונים, ד.נ. חוף כרמל 30845</p>
+      <p>טל. <a class="ltr" href="tel:04-6299515">04-6299515</a> · <a class="ltr" href="tel:04-6299517">04-6299517</a></p>
+      <p>פקס <span class="ltr">04-6397542</span></p>
+      <p><a href="mailto:office@agrekal.co.il">office@agrekal.co.il</a></p>
+      <p class="sf-soc"><a href="https://www.facebook.com/Agrekal" rel="noopener">פייסבוק</a><a href="https://www.youtube.com/channel/UCYttAOFo9bbUGKmhwVqD15Q" rel="noopener">יוטיוב</a><a href="https://www.linkedin.com/company/agrekal" rel="noopener">לינקדאין</a></p>
+    </div>
+    {cols.map(([h, ls]) => (
+      <nav aria-label={h}><h2>{h}</h2><ul>{ls.map(([n, u]) => <li><a href={b + u}>{n}</a></li>)}</ul></nav>
+    ))}
+  </div>
+</footer>

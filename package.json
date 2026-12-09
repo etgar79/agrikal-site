@@ -12,7 +12,10 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "astro": "^7.4.14"
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/secular-one": "^5.3.1",
+    "astro": "^7.4.14",
+    "axe-core": "^4.14.1"
   },
   "private": true
 }

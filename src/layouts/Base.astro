@@ -1,4 +1,13 @@
 ---
+// פונטים מאוחסנים באתר עצמו: אין בקשה לשרתי גוגל (חוק הגנת הפרטיות)
+import "@fontsource/rubik/hebrew-300.css";
+import "@fontsource/rubik/hebrew-400.css";
+import "@fontsource/rubik/hebrew-500.css";
+import "@fontsource/rubik/hebrew-700.css";
+import "@fontsource/rubik/latin-400.css";
+import "@fontsource/rubik/latin-500.css";
+import "@fontsource/secular-one/hebrew-400.css";
+import "@fontsource/secular-one/latin-400.css";
 import "../styles/site.css";
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
@@ -21,9 +30,6 @@ const path = decodeURIComponent(Astro.url.pathname.replace(b, "") || "/");
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:locale" content="he_IL">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org", "@type": "Organization", name: "אגריקל", alternateName: "Agrekal", url: site,
   foundingDate: "1950", telephone: "+972-4-6299515",
@@ -32,14 +38,17 @@ const path = decodeURIComponent(Astro.url.pathname.replace(b, "") || "/");
 })}></script>
 </head>
 <body>
-<slot />
+<a class="skip" href="#content">דילוג לתוכן העמוד</a>
+<main id="main"><slot /></main>
+<slot name="after" />
 <script>
   // טופס בתצוגה: עדיין לא מחובר לשליחה. מראים הודעה ברורה במקום לשלוח.
   for (const f of document.querySelectorAll<HTMLFormElement>("form[data-preview-form]")) {
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      const btn = f.querySelector("button");
-      if (btn) btn.textContent = "בגרסת התצוגה הטופס עוד לא שולח. התקשרו 04-6299515";
+      let msg = f.querySelector<HTMLElement>(".form-msg");
+      if (!msg) { msg = document.createElement("p"); msg.className = "form-msg"; msg.setAttribute("role", "status"); f.append(msg); }
+      msg.textContent = "בגרסת התצוגה הטופס עוד לא שולח, והפרטים לא נשמרו. אפשר להתקשר: 04-6299515";
     });
   }
 </script>

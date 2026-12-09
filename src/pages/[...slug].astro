@@ -1,0 +1,312 @@
+---
+// כל עמודי התוכן שיובאו מהאתר הישן (tools/import_old_site.py → src/data/pages.json).
+// דף הבית, פרלייט וחקלאות בנויים ידנית ולכן לא נוצרים כאן.
+import Base from "../layouts/Base.astro";
+import Top from "../components/Top.astro";
+import Talk from "../components/Talk.astro";
+import Foot from "../components/Foot.astro";
+import data from "../data/pages.json";
+
+type Img = { src: string; w: number; h: number } | null;
+const pages = data as Record<string, any>;
+
+export function getStaticPaths() {
+  const all = data as Record<string, any>;
+  return Object.keys(all)
+    .filter((p) => !["/category/פרלייט", "/category/חקלאות", "/category/הצהרת-נגישות"].includes(p))
+    .map((p) => ({ params: { slug: p.slice(1) }, props: { path: p } }));
+}
+
+const { path } = Astro.props as { path: string };
+const pg = pages[path];
+const b = import.meta.env.BASE_URL.replace(/\/$/, "");
+const u = (x: string) => b + encodeURI(x);
+const img = (i: Img) => (i ? b + i.src : "");
+const fixLinks = (h: string) =>
+  (h || "").replace(/href="(\/[^"]*)"/g, (_m, p) => `href="${b}${p.toLowerCase().endsWith(".pdf") ? encodeURI(p) : p}"`);
+
+// עמוד הפניה (כתובת כפולה באתר הישן)
+const redirect = pg.redirect as string | undefined;
+
+const kind = redirect ? "redirect"
+  : path === "/category/פתרונות" ? "hub"
+  : path === "/category/צור-קשר" ? "contact"
+  : path === "/category/תמונות" ? "gallery"
+  : path.startsWith("/page/פרויקט") ? "project"
+  : path.startsWith("/page/") ? "product"
+  : pg.features?.length ? "features"
+  : "category";
+
+// פתיח: הפסקה הראשונה של הגוף, אם הגוף נפתח בפסקה
+let body: string = pg.body || "";
+let lead = "";
+if (kind === "category" || kind === "features") {
+  const m = body.match(/^<p>([\s\S]*?)<\/p>/);
+  if (m && m[1].replace(/<[^>]+>/g, "").length < 320) { lead = m[1].replace(/<[^>]+>/g, "").trim(); body = body.slice(m[0].length); }
+}
+body = fixLinks(body);
+// נגישות: סדר כותרות. אם אין h2 בגוף, h3 הופכת ל-h2 (אחרי h1 של העמוד)
+if (!/<h2>/.test(body)) body = body.replace(/<(\/?)h3>/g, "<$1h2>");
+
+// מוצרים אחים: הקטגוריה שמחזיקה כרטיס לעמוד הזה
+let parent: any = null;
+if (kind === "product") {
+  for (const [p, v] of Object.entries(pages)) {
+    if (p.startsWith("/category/") && v.cards?.some((c: any) => c.href === path) && v.h1) { parent = { path: p, ...v }; if (p === pg.crumbs?.at(-1)?.href) break; }
+  }
+}
+const siblings = parent ? parent.cards.filter((c: any) => c.href !== path) : [];
+
+// מוצר: שורות "שם: ערך" כטבלת מפרט, והשאר כטקסט
+let specs: { k: string; v: string }[] = pg.specs || [];
+let prose = body;
+if (kind === "product" && specs.length >= 2) {
+  const keys = new Set(specs.map((s) => s.k));
+  prose = body
+    .split(/<br>|<\/p><p>/)
+    .filter((l) => { const t = l.replace(/<[^>]+>/g, "").trim(); const k = t.split(":")[0]?.trim(); return !(t.includes(":") && keys.has(k)); })
+    .join("<br>");
+  if (!/<p>/.test(prose)) prose = `<p>${prose}</p>`;
+  prose = prose.replace(/<p>(\s|<br>)*/g, "<p>").replace(/(\s|<br>)*<\/p>/g, "</p>").replace(/<p><\/p>/g, "");
+}
+
+const hub = [
+  { href: "/category/חקלאות", title: "חקלאות", img: "/img/agri-rows.webp", text: "מצעים מנותקים, מצעים חצי מנותקים ותעלות הזנה במטעים." },
+  { href: "/category/תערובות-לגינון", title: "גינון", img: pages["/category/תערובות-לגינון"]?.features?.[0]?.img?.src, text: pages["/category/תערובות-לגינון"]?.features?.map((f: any) => f.title).join(", ") },
+  { href: "/category/תעשייה", title: "תעשייה", img: pages["/category/תעשייה"]?.features?.[0]?.img?.src, text: pages["/category/תעשייה"]?.features?.map((f: any) => f.title.replace(/^עולמות /, "")).join(", ") },
+];
+const gcats = kind === "gallery" ? ["הכל", ...new Set(pg.gallery.map((g: any) => g.cat).filter(Boolean))] : [];
+const title = pg.title || `${pg.h1} - אגריקל`;
+const desc = pg.description || "";
+---
+{redirect ? (
+  <html lang="he" dir="rtl">
+    <head>
+      <meta charset="utf-8" />
+      <title>מעבר לעמוד החדש - אגריקל</title>
+      <meta name="robots" content="noindex" />
+      <link rel="canonical" href={"https://www.agrekal.co.il" + (redirect === "/" ? "/" : redirect)} />
+      <meta http-equiv="refresh" content={"0; url=" + b + (redirect === "/" ? "/" : redirect)} />
+    </head>
+    <body><p>העמוד עבר. <a href={b + redirect}>להמשך</a></p></body>
+  </html>
+) : (
+<Base title={title} description={desc}>
+  {kind === "hub" ? (
+    <Top crumbs={[{ name: "דף הבית", href: "/" }]} h1="פתרונות" current="/category/פתרונות" lead="פרלייט וורמיקוליט עובדים בשלושה עולמות. בחרו את התחום שלכם." />
+  ) : (
+    <Top crumbs={pg.crumbs} h1={pg.h1} lead={lead || undefined} />
+  )}
+
+  {kind === "hub" && (
+    <section class="sec">
+      <ul class="rows">
+        {hub.map((h) => (
+          <li><a href={u(h.href)}><img src={b + h.img} alt="" loading="lazy" /><div><h2 class="d">{h.title}</h2><p>{h.text}</p><span class="more">לעמוד {h.title} ←</span></div></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {kind === "product" && (
+    <section class="sec prod">
+      {pg.hero && <figure class="prod-img"><img src={img(pg.hero)} width={pg.hero.w} height={pg.hero.h} alt={pg.h1} /></figure>}
+      <div class="prod-info">
+        {specs.length >= 2 && (
+          <dl class="specs">{specs.map((s) => <div><dt>{s.k}</dt><dd>{s.v}</dd></div>)}</dl>
+        )}
+        {prose && <div class="prose" set:html={specs.length >= 2 ? prose : body} />}
+        <div class="prod-cta">
+          <a class="btn go" href="#talk">לקבלת הצעת מחיר</a>
+          {parent && <a class="btn ghost" href={u(parent.path)}>כל מוצרי {parent.h1}</a>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {kind === "product" && siblings.length > 0 && (
+    <section class="sec">
+      <h2 class="d">עוד ב{parent.h1}</h2>
+      <ul class="cards">
+        {siblings.map((c: any) => (
+          <li><a href={u(c.href)}>{c.img && <img src={img(c.img)} alt="" loading="lazy" />}<div><b>{c.title}</b><span>לצפייה במוצר</span></div></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(kind === "category" || kind === "features" || kind === "project") && (body || pg.hero) && (
+    <section class={"sec" + (pg.hero ? " withimg" : "")}>
+      {pg.hero && <figure><img src={img(pg.hero)} width={pg.hero.w} height={pg.hero.h} alt="" /></figure>}
+      {body && <div class="prose" set:html={body} />}
+    </section>
+  )}
+
+  {kind === "category" && pg.cards.length > 0 && (
+    <section class="sec">
+      {pg.cardsTitle && <h2 class="d">{pg.cardsTitle}</h2>}
+      <ul class={"cards" + (pg.cards.some((c: any) => c.intro) ? " wide" : "")}>
+        {pg.cards.map((c: any) => (
+          <li><a href={c.href ? u(c.href) : undefined}>{c.img && <img src={img(c.img)} alt="" loading="lazy" />}<div><b>{c.title}</b>{c.intro && <p>{c.intro}</p>}<span>{path.includes("פרוייקטים") ? "לצפייה בפרויקט" : "לפרטים"}</span></div></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {kind === "features" && (
+    <section class="sec">
+      <ul class="rows">
+        {pg.features.map((f: any) => (
+          <li>
+            {f.href ? (
+              <a href={u(f.href)}>{f.img && <img src={img(f.img)} alt="" loading="lazy" />}<div><h2 class="d">{f.title}</h2><div class="prose" set:html={fixLinks(f.html)} /><span class="more">קראו עוד ←</span></div></a>
+            ) : (
+              <div class="row-static">{f.img && <img src={img(f.img)} alt="" loading="lazy" />}<div><h2 class="d">{f.title}</h2><div class="prose" set:html={fixLinks(f.html)} /></div></div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {pg.pdfs?.length > 0 && (
+    <section class="sec">
+      <h2 class="d">אישורים להורדה</h2>
+      <ul class="docs">{pg.pdfs.map((d: any) => <li><a href={u(d.href)}><span class="ext" aria-hidden="true">PDF</span>{d.name}</a></li>)}</ul>
+    </section>
+  )}
+
+  {kind === "gallery" && (
+    <section class="sec">
+      <div class="gfilter" role="group" aria-label="סינון לפי תחום">
+        {gcats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+      </div>
+      <ul class="gal">
+        {pg.gallery.map((g: any) => <li data-cat={g.cat}><a href={img(g)}><img src={img(g)} width={g.w} height={g.h} alt={g.caption || ("תמונה מתחום " + (g.cat || "אגריקל"))} loading="lazy" /></a></li>)}
+      </ul>
+    </section>
+  )}
+
+  {kind === "project" && pg.gallery.length > 0 && (
+    <section class="sec">
+      <ul class="gal">{pg.gallery.map((g: any) => <li><a href={img(g)}><img src={img(g)} width={g.w} height={g.h} alt={pg.h1} loading="lazy" /></a></li>)}</ul>
+    </section>
+  )}
+
+  {kind === "contact" && (
+    <section class="sec contact">
+      <div class="c-main">
+        <h2 class="d">נשמח לעמוד לרשותכם</h2>
+        <dl class="specs">
+          <div><dt>כתובת</dt><dd>מושב הבונים, ד.נ. חוף כרמל 30845</dd></div>
+          <div><dt>טלפון</dt><dd><a class="ltr" href="tel:04-6299515">04-6299515</a><br><a class="ltr" href="tel:04-6299517">04-6299517</a></dd></div>
+          <div><dt>פקס</dt><dd><span class="ltr">04-6397542</span></dd></div>
+          <div><dt>דוא"ל</dt><dd><a href="mailto:office@agrekal.co.il">office@agrekal.co.il</a></dd></div>
+        </dl>
+      </div>
+      <div class="c-people">
+        <h2 class="d">אנשי קשר</h2>
+        <ul class="people">
+          <li><span class="role">מנהל מכירות, גינון ותעשייה</span><b>מור יוגב</b><a class="ltr" href="tel:054-5657779">054-5657779</a><a href="mailto:mor@agrekal.co.il">mor@agrekal.co.il</a></li>
+          <li><span class="role">מנהל מכירות, חקלאות</span><b>רועי הורוביץ</b><a class="ltr" href="tel:054-4877661">054-4877661</a><a href="mailto:RoeiH@Agrekal.co.il">RoeiH@Agrekal.co.il</a></li>
+        </ul>
+      </div>
+      <p class="maplinks">ניווט: <a href="https://www.google.com/maps/search/?api=1&query=%D7%90%D7%92%D7%A8%D7%99%D7%A7%D7%9C+%D7%94%D7%91%D7%95%D7%A0%D7%99%D7%9D" rel="noopener">Google Maps</a> · <a href="https://waze.com/ul?q=%D7%90%D7%92%D7%A8%D7%99%D7%A7%D7%9C%20%D7%94%D7%91%D7%95%D7%A0%D7%99%D7%9D&navigate=yes" rel="noopener">Waze</a></p>
+    </section>
+  )}
+
+  {kind !== "redirect" && (
+    <Talk heading={kind === "contact" ? "השאירו פרטים" : kind === "product" ? `מתעניינים ב${pg.h1}?` : undefined}
+      text={kind === "contact" ? "נציג מטעמנו יחזור אליכם בהקדם." : undefined} />
+  )}
+  <Foot slot="after" />
+</Base>
+)}
+
+<script>
+  // סינון גלריה לפי תחום
+  document.querySelectorAll<HTMLButtonElement>(".gfilter button").forEach((btn, _i, all) => {
+    btn.addEventListener("click", () => {
+      all.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const c = btn.dataset.cat;
+      document.querySelectorAll<HTMLElement>(".gal li").forEach((li) => { li.hidden = c !== "הכל" && li.dataset.cat !== c; });
+    });
+  });
+</script>
+
+<style>
+  .prose { max-width: 68ch; display: grid; gap: 14px; }
+  .prose :global(h2) { font: 400 clamp(1.5rem, 5vw, 2rem)/1.15 "Secular One", sans-serif; color: var(--earth); margin-top: 18px; }
+  .prose :global(h3) { font: 400 1.25rem/1.35 "Secular One", sans-serif; color: var(--foreground); margin-top: 8px; }
+  .prose :global(h2:first-child), .prose :global(h3:first-child) { margin-top: 0; }
+  .prose :global(ul), .prose :global(ol) { padding-inline-start: 1.2em; display: grid; gap: 6px; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--border); margin: 6px 0; }
+  .prose :global(a) { color: var(--accent-text); }
+  .prose :global(p) { color: var(--foreground); }
+
+  .withimg { display: grid; gap: 22px; }
+  .withimg figure img { border-radius: 18px; width: 100%; max-height: 420px; object-fit: cover; }
+
+  .cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .cards a { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; display: grid; grid-template-rows: auto 1fr; height: 100%; }
+  .cards img { aspect-ratio: 1; object-fit: cover; width: 100%; background: #fff; }
+  .cards div { padding: 10px 12px 14px; display: grid; gap: 4px; align-content: start; border-top: 1px solid var(--border); }
+  .cards b { font: 400 1.15rem/1.3 "Secular One", sans-serif; }
+  .cards p { font-size: .92rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .cards span { font-size: .85rem; color: var(--accent-text); }
+  .cards.wide { grid-template-columns: 1fr; }
+  .cards.wide img { aspect-ratio: 16/9; }
+
+  .rows { list-style: none; display: grid; gap: 14px; }
+  .rows a, .rows .row-static { display: grid; background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; }
+  .rows img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .rows a > div, .rows .row-static > div { padding: 20px; display: grid; gap: 10px; align-content: start; }
+  .rows h2 { font-size: clamp(1.5rem, 6vw, 2rem); color: var(--earth); }
+  .rows .prose { color: var(--muted); }
+  .rows .more { color: var(--accent-text); font-weight: 500; }
+
+  .prod { display: grid; gap: 22px; padding-top: 32px; }
+  .prod-img { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 18px; display: grid; place-items: center; }
+  .prod-img img { max-height: 380px; width: auto; object-fit: contain; }
+  .prod-info { display: grid; gap: 20px; align-content: start; }
+  .prod-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .specs { display: grid; border-top: 1px solid var(--border); }
+  .specs > div { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .specs dt { color: var(--muted); font-size: .95rem; }
+  .specs dd { font-weight: 500; }
+
+  .docs { list-style: none; display: grid; gap: 8px; margin-top: 18px; }
+  .docs a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; }
+  .docs .ext { font-size: .72rem; font-weight: 600; color: var(--primary-fg); background: var(--primary); border-radius: 6px; padding: 3px 6px; }
+
+  .gfilter { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gfilter button { font: inherit; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  .gfilter button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .gal { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .gal img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+
+  .contact { display: grid; gap: 36px; }
+  .people { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
+  .people li { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: grid; gap: 4px; }
+  .people .role { color: var(--muted); font-size: .9rem; }
+  .people b { font: 400 1.3rem "Secular One", sans-serif; }
+  .people a { color: var(--accent-text); justify-self: start; }
+  .contact .specs { margin-top: 16px; }
+  .map { width: 100%; height: 320px; border: 0; border-radius: 18px; }
+
+  @media (min-width: 900px) {
+    .withimg { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+    .cards { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .cards.wide { grid-template-columns: repeat(3, 1fr); }
+    .rows { gap: 18px; }
+    .rows a, .rows .row-static { grid-template-columns: 1fr 1fr; }
+    .rows li:nth-child(even) img { order: 2; }
+    .rows img { height: 100%; aspect-ratio: auto; min-height: 280px; }
+    .rows a > div, .rows .row-static > div { padding: 36px; align-content: center; }
+    .prod { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; padding-top: 48px; }
+    .gal { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .contact { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .map { grid-column: 1 / -1; height: 380px; }
+    .docs { grid-template-columns: 1fr 1fr; }
+  }
+</style>

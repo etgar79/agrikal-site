@@ -55,3 +55,29 @@ a { color: inherit; }
   .sec { padding-top: 80px; }
   .talk { width: min(1200px, 100% - 80px); margin: 88px auto 12px; grid-template-columns: 1fr 1fr; padding: 48px; gap: 40px; align-items: center; }
 }
+/* תחתית אתר מלאה (רכיב Foot) */
+.site-foot { margin-top: 12px; background: #1B140D; color: #D9CEB8; padding: 40px 20px 48px; font-size: .95rem; }
+.sf-in { display: grid; gap: 28px; }
+.sf-co { display: grid; gap: 4px; }
+.sf-co img { background: #F7F4EC; border-radius: 12px; padding: 6px 10px; margin-bottom: 10px; height: auto; }
+.site-foot a { color: #F7F4EC; text-decoration: none; }
+.site-foot a:hover { text-decoration: underline; }
+.sf-soc { display: flex; gap: 16px; margin-top: 8px; }
+.site-foot h2 { font: 400 1.15rem "Secular One", sans-serif; color: #F7F4EC; margin-bottom: 8px; }
+.site-foot ul { list-style: none; display: grid; gap: 2px; }
+.site-foot li a { display: inline-block; padding: 6px 0; }
+@media (min-width: 900px) { .site-foot { padding: 56px 0; } .sf-in { width: min(1200px, 100% - 80px); margin-inline: auto; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; } }
+/* נגישות */
+.skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 50; background: #067A5C; color: #fff; padding: 12px 18px; border-radius: 10px; text-decoration: none; }
+.skip:focus { top: 12px; }
+[tabindex="-1"]:focus { outline: none; }
+.privacy-note { font-size: .85rem; opacity: .92; line-height: 1.5; }
+.privacy-note a { color: inherit; text-decoration: underline; }
+.form-msg { background: #F7F4EC; color: #2B2118; border-radius: 10px; padding: 10px 14px; font-weight: 500; }
+.maplinks a { color: var(--accent-text); }
+.legal { max-width: 72ch; display: grid; gap: 14px; }
+.legal h2 { font: 400 clamp(1.4rem, 5vw, 1.8rem)/1.2 "Secular One", sans-serif; color: var(--earth); margin-top: 22px; }
+.legal ul { padding-inline-start: 1.2em; display: grid; gap: 6px; }
+.legal a { color: var(--accent-text); }
+.legal .draft { background: #FFF4D6; color: #5A3B00; border-radius: 12px; padding: 12px 16px; }
+@media (prefers-color-scheme: dark) { .legal .draft { background: #3A2B0C; color: #FFE3A3; } }
