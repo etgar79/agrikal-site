@@ -41,16 +41,5 @@ const path = decodeURIComponent(Astro.url.pathname.replace(b, "") || "/");
 <a class="skip" href="#content">דילוג לתוכן העמוד</a>
 <main id="main"><slot /></main>
 <slot name="after" />
-<script>
-  // טופס בתצוגה: עדיין לא מחובר לשליחה. מראים הודעה ברורה במקום לשלוח.
-  for (const f of document.querySelectorAll<HTMLFormElement>("form[data-preview-form]")) {
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let msg = f.querySelector<HTMLElement>(".form-msg");
-      if (!msg) { msg = document.createElement("p"); msg.className = "form-msg"; msg.setAttribute("role", "status"); f.append(msg); }
-      msg.textContent = "בגרסת התצוגה הטופס עוד לא שולח, והפרטים לא נשמרו. אפשר להתקשר: 04-6299515";
-    });
-  }
-</script>
 </body>
 </html>

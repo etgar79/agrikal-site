@@ -42,7 +42,7 @@ a { color: inherit; }
 @media (prefers-color-scheme: dark) { .talk { background: #0F3F31; } }
 .talk h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
 .talk p { opacity: .9; }
-.talk form { display: grid; gap: 12px; }
+.talk .contact-actions { display: grid; gap: 12px; }
 .talk .field { color: #E6F5EF; }
 .talk .field input { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .35); color: #fff; }
 .talk .btn { background: #F7F4EC; color: #2B2118; width: 100%; }

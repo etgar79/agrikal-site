@@ -216,8 +216,8 @@ const desc = pg.description || "";
   )}
 
   {kind !== "redirect" && (
-    <Talk heading={kind === "contact" ? "השאירו פרטים" : kind === "product" ? `מתעניינים ב${pg.h1}?` : undefined}
-      text={kind === "contact" ? "נציג מטעמנו יחזור אליכם בהקדם." : undefined} />
+    <Talk heading={kind === "contact" ? "צרו קשר" : kind === "product" ? `מתעניינים ב${pg.h1}?` : undefined}
+      text={kind === "contact" ? "פנו אלינו ישירות בטלפון או בדוא״ל." : undefined} />
   )}
   <Foot slot="after" />
 </Base>
